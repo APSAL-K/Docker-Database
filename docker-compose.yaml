@@ -1,0 +1,88 @@
+# version: '3.8'
+
+services:
+  # PostgreSQL
+  postgres:
+    image: postgres:latest
+    # platform: linux/amd64
+    container_name: postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: C0mplex
+      POSTGRES_DB: mydatabase
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - db_network
+
+  # MySQL
+  mysql:
+    image: mysql:latest
+    # platform: linux/amd64
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: C0mplex
+      MYSQL_DATABASE: mydatabase
+      MYSQL_USER: user
+      MYSQL_PASSWORD: C0mplex
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - db_network
+
+  # Adminer for database management
+  adminer:
+    image: adminer
+    # platform: linux/amd64
+    restart: always
+    ports:
+      - 1414:8080
+    environment:
+      ADMINER_DESIGN: "filamentish"
+    networks:
+      - db_network
+         
+  # MSSQL - Azure SQL Edge
+  mssql:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    # platform: linux/amd64
+    container_name: mssql
+    environment:
+      ACCEPT_EULA: "1"
+      MSSQL_SA_PASSWORD: C0mplex
+      MSSQL_PID: Developer
+      MSSQL_USER: user
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    networks:
+      - db_network
+
+
+volumes:
+  postgres-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ~/Workspace/database/postgres-data
+  mysql-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ~/Workspace/database/mysql-data
+  mssql-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ~/Workspace/database/mssql-data
+networks:
+  db_network:
+    driver: bridge

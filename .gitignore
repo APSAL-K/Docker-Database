@@ -1,0 +1,17 @@
+# Database Data Directories
+postgres-data/
+mysql-data/
+mssql-data/
+
+# OS Files
+.DS_Store
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
